@@ -777,7 +777,9 @@ $("#tradeWithBtn").click(function(){
 	for (var resource in player.resources){
 		if(player.resources[resource] != 0){playerCivHas.innerHTML += drawResource(resource,player.resources[resource],32,"playerResourceToTrade") + " "};
 	}
-	$(".classmateResourceToTrade").click(function(){ // this will fire for both the classmateResourceToTrade and the classmateResourceInTrade images, because they're registered for the handler on creation - the class change is for the conditional within
+	$(".classmateResourceToTrade").click(function(e){ // this will fire for both the classmateResourceToTrade and the classmateResourceInTrade images, because they're registered for the handler on creation - the class change is for the conditional within
+		if (e.timeStamp - (this._lastClick || 0) < 300) return;
+		this._lastClick = e.timeStamp;
 		if($(this).attr("class") == "classmateResourceToTrade"){
 			receiverOffer[$(this).attr("title")] = receiverOffer[$(this)[0].getAttribute("title")] + 1 || 1;
 			$("#classmateCivGives").append($(this)[0]);
@@ -789,7 +791,9 @@ $("#tradeWithBtn").click(function(){
 			$(this).attr("class","classmateResourceToTrade");
 		}
 	});
-	$(".playerResourceToTrade").click(function(){
+	$(".playerResourceToTrade").click(function(e){
+		if (e.timeStamp - (this._lastClick || 0) < 300) return;
+		this._lastClick = e.timeStamp;
 		if($(this).attr("class") == "playerResourceToTrade"){
 			creatorOffer[$(this).attr("title")] = creatorOffer[$(this)[0].getAttribute("title")] + 1 || 1;
 			$("#playerCivGives").append($(this)[0]);
